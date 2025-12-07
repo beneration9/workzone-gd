@@ -2,4 +2,4 @@ extends Resource
 class_name TilemapWZ
 
 @export var tileset:TilesetWZ
-@export var tiles:Array[TileWZ] = []
+@export var tiles:Dictionary = {}

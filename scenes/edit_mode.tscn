@@ -1,0 +1,120 @@
+[gd_scene load_steps=16 format=3 uid="uid://d01qkc2rod4yw"]
+
+[ext_resource type="Script" uid="uid://cc4h3rub0j3e6" path="res://scripts/edit_mode.gd" id="1_hgi5r"]
+[ext_resource type="Script" uid="uid://bcsb42bcfqvjg" path="res://addons/workzone/nodes/tilemapRendererWz.gd" id="2_1xwa0"]
+[ext_resource type="Resource" uid="uid://bo67xdn4pwctm" path="res://scenes/tmp.tres" id="3_o4not"]
+[ext_resource type="Texture2D" uid="uid://dgfp5cewfu5nb" path="res://sprites/cursor.png" id="4_1xwa0"]
+[ext_resource type="Shader" uid="uid://c7ijmxnirl1p3" path="res://ursc/spatial/sprite/sprite_unshaded.gdshader" id="4_o4not"]
+[ext_resource type="Texture2D" uid="uid://beqxptmkgwhsf" path="res://sprites/tilesets/test/tile1.png" id="6_8r5pi"]
+[ext_resource type="FontFile" uid="uid://clwin0qua65bg" path="res://fonts/PetscopWide.ttf" id="7_b5gbt"]
+[ext_resource type="AudioStream" uid="uid://rqwv0yonjko2" path="res://music/Rainer - Petscop Soundtrack - 16 explore.mp3" id="8_6hi3s"]
+[ext_resource type="Script" uid="uid://di4ofjl5bge5i" path="res://scripts/loop.gd" id="9_yipmv"]
+[ext_resource type="AudioStream" uid="uid://blan32kdw5cuv" path="res://sounds/Petscop_question.wav" id="10_paaoe"]
+[ext_resource type="AudioStream" uid="uid://sij1bok2fpr5" path="res://sounds/error.wav" id="11_wxir3"]
+[ext_resource type="AudioStream" uid="uid://du8j4wlxn3t8g" path="res://sounds/Petscop_snap.wav" id="12_g4jip"]
+[ext_resource type="AudioStream" uid="uid://b8paq1mkx5vfc" path="res://sounds/switch.wav" id="13_wxir3"]
+[ext_resource type="AudioStream" uid="uid://cobknwsmd2eyy" path="res://sounds/press_start.wav" id="14_g4jip"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qdm1d"]
+render_priority = 0
+shader = ExtResource("4_o4not")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("4_1xwa0")
+shader_parameter/alpha_scissor = 0.1
+shader_parameter/texture_lod_halve_distance_override = 0.0
+shader_parameter/uv_offset = Vector2(0, 0)
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_scroll_speed = Vector2(0, 0)
+shader_parameter/billboard_mode = 1
+shader_parameter/use_transform_scale = true
+shader_parameter/cull_distance_override = 0.0
+shader_parameter/convert_vertex_colors = false
+
+[node name="EditMode" type="Node3D" node_paths=PackedStringArray("cursor", "tmpRend", "tex")]
+script = ExtResource("1_hgi5r")
+cursor = NodePath("Cursor")
+tmpRend = NodePath("TilemapRendererWZ")
+tex = NodePath("Control/TextureRect")
+
+[node name="TilemapRendererWZ" type="Node3D" parent="."]
+script = ExtResource("2_1xwa0")
+tilemap = ExtResource("3_o4not")
+metadata/_custom_type_script = "uid://bcsb42bcfqvjg"
+
+[node name="Cursor" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="Cursor"]
+transform = Transform3D(1, 0, 0, 0, 0.9295836, 0.36861134, 0, -0.36861134, 0.9295836, 0, 2.215863, 3.8855119)
+
+[node name="Sprite3D" type="Sprite3D" parent="Cursor"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_qdm1d")
+texture = ExtResource("4_1xwa0")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 32.0
+offset_right = 294.0
+offset_bottom = 114.0
+texture = ExtResource("6_8r5pi")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 5.0
+offset_right = 278.0
+offset_bottom = 28.0
+theme_override_fonts/font = ExtResource("7_b5gbt")
+text = "Tile"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="RichTextLabel" parent="Control"]
+layout_mode = 0
+offset_top = 85.0
+offset_right = 171.0
+offset_bottom = 238.0
+theme_override_fonts/normal_font = ExtResource("7_b5gbt")
+bbcode_enabled = true
+text = "Controls
+D-Pad - Move
+[img]res://sprites/controls/x.png[/img] - Add Tile
+[img]res://sprites/controls/circle.png[/img] - Remove Tile
+[img]res://sprites/controls/r1.png[/img] - Next Tile
+[img]res://sprites/controls/l1.png[/img] - Previous Tile
+[img]res://sprites/controls/select.png[/img] - Save Tilemap
+[img]res://sprites/controls/start.png[/img] - Play"
+fit_content = true
+scroll_active = false
+vertical_alignment = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_6hi3s")
+autoplay = true
+script = ExtResource("9_yipmv")
+
+[node name="Move" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_paaoe")
+
+[node name="Error" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_wxir3")
+
+[node name="Place" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_g4jip")
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_wxir3")
+
+[node name="PressStart" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_g4jip")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.93191296, 0.362682, 0, -0.362682, 0.93191296, 0, 3.2264209, 4.2162566)
