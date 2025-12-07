@@ -21,7 +21,7 @@ shader_parameter/cull_distance_override = 0.0
 shader_parameter/convert_vertex_colors = false
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ur7pv"]
-radius = 0.17236328
+radius = 0.12011719
 height = 0.38659668
 
 [node name="PlayerWZ" type="CharacterBody3D" node_paths=PackedStringArray("sprite")]

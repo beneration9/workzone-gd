@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cc4h3rub0j3e6" path="res://scripts/edit_mode.gd" id="1_hgi5r"]
 [ext_resource type="Script" uid="uid://bcsb42bcfqvjg" path="res://addons/workzone/nodes/tilemapRendererWz.gd" id="2_1xwa0"]
-[ext_resource type="Resource" uid="uid://bo67xdn4pwctm" path="res://scenes/tmp.tres" id="3_o4not"]
+[ext_resource type="Resource" uid="uid://cbk11ce2tyuht" path="res://scenes/tmp.tres" id="3_o4not"]
 [ext_resource type="Texture2D" uid="uid://dgfp5cewfu5nb" path="res://sprites/cursor.png" id="4_1xwa0"]
 [ext_resource type="Shader" uid="uid://c7ijmxnirl1p3" path="res://ursc/spatial/sprite/sprite_unshaded.gdshader" id="4_o4not"]
 [ext_resource type="Texture2D" uid="uid://beqxptmkgwhsf" path="res://sprites/tilesets/test/tile1.png" id="6_8r5pi"]
@@ -77,15 +77,17 @@ text = "Tile"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="RichTextLabel" parent="Control"]
+[node name="Controls" type="RichTextLabel" parent="Control"]
 layout_mode = 0
-offset_top = 85.0
+offset_top = 36.0
 offset_right = 171.0
-offset_bottom = 238.0
+offset_bottom = 240.0
 theme_override_fonts/normal_font = ExtResource("7_b5gbt")
 bbcode_enabled = true
 text = "Controls
+
 D-Pad - Move
+[img]res://sprites/controls/l2.png[/img] & [img]res://sprites/controls/l1.png[/img] - Move Vertically
 [img]res://sprites/controls/x.png[/img] - Add Tile
 [img]res://sprites/controls/circle.png[/img] - Remove Tile
 [img]res://sprites/controls/r1.png[/img] - Next Tile

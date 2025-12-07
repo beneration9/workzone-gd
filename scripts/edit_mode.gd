@@ -32,6 +32,12 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("down"):
 		cursor.position.z += 1
 		moveSFX.play()
+	if Input.is_action_just_pressed("r2"):
+		cursor.position.y += 1
+		moveSFX.play()
+	if Input.is_action_just_pressed("l2"):
+		cursor.position.y -= 1
+		moveSFX.play()
 	if Input.is_action_just_pressed("x"):
 		tmpRend.removeTile(cursor.position)
 		tmpRend.newTile(cursor.position, index)
