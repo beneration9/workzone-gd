@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://1ggsdii38ui8"]
+
+[ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="1_g41w3"]
+
+[node name="player_room" type="Node3D"]
+
+[node name="PlayerWZ" parent="." instance=ExtResource("1_g41w3")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0.5, 0)
+camera = 1
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.96828306, 0.249856, 0, -0.24985601, 0.96828306, 0, 2.8112113, 5.2232413)

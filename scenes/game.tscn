@@ -1,25 +1,17 @@
-[gd_scene load_steps=6 format=3 uid="uid://bgl3o87mul6xx"]
+[gd_scene load_steps=5 format=3 uid="uid://bgl3o87mul6xx"]
 
 [ext_resource type="Script" uid="uid://bxh8ojlbjxeoh" path="res://scripts/ow.gd" id="1_lbhrr"]
 [ext_resource type="Script" uid="uid://bcsb42bcfqvjg" path="res://addons/workzone/nodes/tilemapRendererWz.gd" id="2_iywne"]
-[ext_resource type="Resource" uid="uid://bo67xdn4pwctm" path="res://scenes/tmp.tres" id="3_p57ef"]
-[ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://scenes/player.tscn" id="4_u5sy4"]
+[ext_resource type="Resource" uid="uid://cj2o6bseme1ak" path="res://scenes/tmp.tres" id="3_p57ef"]
 [ext_resource type="AudioStream" uid="uid://bjsu50jextvly" path="res://sounds/nmpunlock.wav" id="5_iywne"]
 
 [node name="Node3D" type="Node3D"]
 script = ExtResource("1_lbhrr")
 
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.96828306, 0.249856, 0, -0.24985601, 0.96828306, 0, 3.7349744, 5.48531)
-
 [node name="TilemapRendererWZ" type="Node3D" parent="."]
 script = ExtResource("2_iywne")
 tilemap = ExtResource("3_p57ef")
 metadata/_custom_type_script = "uid://bcsb42bcfqvjg"
-
-[node name="PlayerWZ" parent="." instance=ExtResource("4_u5sy4")]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 2.5954232, 0)
-camera = 1
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.93191296, 0.362682, 0, -0.362682, 0.93191296, 0, 3.2264209, 4.2162566)

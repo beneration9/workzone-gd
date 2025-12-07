@@ -6,6 +6,7 @@ func _ready() -> void:
 	var cr : ColorRect = GlobalCanvasLayer.get_node("Control/ColorRect")
 	var tween = get_tree().create_tween()
 	tween.tween_property(cr, "color", Color(0.0, 0.0, 0.0, 0.0), 0.4)
+	Game.editMode = false
 	pass # Replace with function body.
 
 
