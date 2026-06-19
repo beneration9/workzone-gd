@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="TilemapWZ" load_steps=195 format=3 uid="uid://xy6x13yql6ht"]
+[gd_resource type="Resource" script_class="TilemapWZ" format=3]
 
-[ext_resource type="Script" uid="uid://dqcwjv405vh4f" path="res://addons/workzone/resources/tilemapWz.gd" id="1_44650"]
-[ext_resource type="Script" uid="uid://dmv46d37e2pvo" path="res://addons/workzone/resources/tileWz.gd" id="2_7ju3b"]
-[ext_resource type="Script" uid="uid://oupscm1dqrsr" path="res://addons/workzone/resources/tilesetWz.gd" id="3_0dke7"]
-[ext_resource type="Texture2D" uid="uid://c72oeiwel6dmm" path="res://models/tile_Cube.png" id="4_t2c3y"]
-[ext_resource type="Texture2D" uid="uid://dp0n2jv24l2xw" path="res://sprites/tilesets/test/tile2.png" id="5_7ju3b"]
+[ext_resource type="Script" path="res://addons/workzone/resources/tilemapWz.gd" id="1_44650"]
+[ext_resource type="Script" path="res://addons/workzone/resources/tileWz.gd" id="2_7ju3b"]
+[ext_resource type="Script" path="res://addons/workzone/resources/tilesetWz.gd" id="3_0dke7"]
+[ext_resource type="Texture2D" path="res://models/tile_Cube.png" id="4_t2c3y"]
+[ext_resource type="Texture2D" path="res://sprites/tilesets/test/tile2.png" id="5_7ju3b"]
 
 [sub_resource type="Resource" id="Resource_ww61t"]
 script = ExtResource("2_7ju3b")
